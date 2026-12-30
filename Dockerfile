@@ -1,7 +1,6 @@
 # Étape 1 : Compilation avec LDC et DUB sur Ubuntu 24.04
 FROM ubuntu:24.04 AS builder
 
-# Installation de LDC, DUB et de toutes les dépendances système (incluant unixodbc-dev)
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ldc \
     dub \
@@ -16,16 +15,30 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 WORKDIR /app
-COPY . .
 
+# 1. Copier uniquement les fichiers de dépendances DUB
+COPY dub.json dub.selections.json* ./
 
+# 2. Pré-compiler toutes les dépendances (vibe-d, etc.) via un fichier factice
+# Cette étape sera mise en cache tant que dub.json ne change pas
+RUN mkdir -p source && \
+    echo "void main() {}" > source/app.d && \
+    dub build --build=release --compiler=ldc2 && \
+    rm -rf source
+
+# 3. Copier le vrai code source et les vues (seule cette partie tournera à chaque modif)
+COPY source ./source
+COPY views ./views
+# Décommentez si vous avez un dossier public :
+# COPY public ./public
+
+# 4. Compiler uniquement votre application (les dépendances sont déjà compilées)
 RUN dub build --build=release --compiler=ldc2
 
 
 # Étape 2 : Image finale légère pour l'exécution
 FROM ubuntu:24.04
 
-# Ajout des bibliothèques d'exécution requises par le programme D
 RUN apt-get update && apt-get install -y --no-install-recommends \
     libphobos2-ldc-shared106 \
     libssl3 \
@@ -38,7 +51,6 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 
 WORKDIR /app
 
-# Copie de l'exécutable "webd" et des dossiers statiques/templates
 COPY --from=builder /app/webd /app/webd
 #COPY --from=builder /app/public /app/public
 COPY --from=builder /app/views /app/views
@@ -46,3 +58,4 @@ COPY --from=builder /app/views /app/views
 EXPOSE 8080
 
 CMD ["./webd"]
+
