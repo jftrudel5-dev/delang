@@ -40,7 +40,7 @@ WORKDIR /app
 
 # Copie de l'exécutable "webd" et des dossiers statiques/templates
 COPY --from=builder /app/webd /app/webd
-COPY --from=builder /app/public /app/public
+#COPY --from=builder /app/public /app/public
 COPY --from=builder /app/views /app/views
 
 EXPOSE 8080
