@@ -1,0 +1,17 @@
+{
+	"name": "webd",
+	"description": "A simple vibe.d server application.",
+	"authors": [
+		"jftru"
+	],
+	"copyright": "Copyright © 2026, jftru",
+	"license": "proprietary",
+	"dependencies": {
+		"vibe-d": "~>0.10.0",
+		"hibernated": "~>0.13.0",
+		"d2sqlite3": "~>1.0.0"
+	},
+	"versions": [
+		"USE_SQLITE"
+	]
+}

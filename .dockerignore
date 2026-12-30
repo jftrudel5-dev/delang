@@ -1,0 +1,6 @@
+.dub
+.git
+*.exe
+*.obj
+*.pdb
+*.dll
