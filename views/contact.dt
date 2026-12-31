@@ -1,14 +1,24 @@
-<!DOCTYPE html>
-<html lang="fr">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Contact</title>
-  <!-- La balise link doit être ICI, dans le head -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1.0.4/css/bulma.min.css">
-</head>
-<body>
-  <h1 class="title">Bonjour Contact</h1>
-  <button class="button is-primary">Button</button>
-</body>
-</html>
+doctype html
+html(lang="fr")
+    head
+        meta(charset="UTF-8")
+        title Formulaire de contact
+    body
+        h1 Contactez-nous
+        - if (success)
+            p(style="color: green;") Votre message a bien été enregistré !
+        form(method="POST", action="/contact")
+            div
+                label(for="nom") Nom :
+                br
+                input(type="text", name="nom", id="nom", required)
+            div
+                label(for="email") Email :
+                br
+                input(type="email", name="email", id="email", required)
+            div
+                label(for="message") Message :
+                br
+                textarea(name="message", id="message", rows="5", required)
+            br
+            button(type="submit") Envoyer

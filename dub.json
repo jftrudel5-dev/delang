@@ -8,10 +8,9 @@
 	"license": "proprietary",
 	"dependencies": {
 		"vibe-d": "~>0.10.0",
-		"hibernated": "~>0.13.0",
-		"d2sqlite3": "~>1.0.0"
+		"hibernated": "~>0.13.0"
 	},
-	"versions": [
-		"USE_SQLITE"
-	]
+	"subConfigurations": {
+		"ddbc": "PGNATIVE"
+	}
 }
